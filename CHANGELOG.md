@@ -1,3 +1,7 @@
+## 0.1.10 (05-06-2026):
+
+Handle base64 encoded context contains invalid data.
+
 ## 0.1.8 (12-12-2024): 
 
 Bump NuGet deps versions
