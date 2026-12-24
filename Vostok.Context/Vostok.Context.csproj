@@ -19,6 +19,9 @@
         <PackageReleaseNotes>https://github.com/vostok/context/blob/master/CHANGELOG.md</PackageReleaseNotes>
         <RepositoryUrl>https://github.com/vostok/context</RepositoryUrl>
     </PropertyGroup>
+    <ItemGroup Condition="'$(TargetFramework)' != '' And $([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net6.0'))">
+        <AdditionalFiles Include="PublicAPI/Net6OrGreater/PublicAPI.Unshipped.txt" />
+    </ItemGroup>
     <ItemGroup>
         <Compile Include="..\..\vostok.commons.collections\Vostok.Commons.Collections\ImmutableArrayDictionary.cs" Link="Commons\ImmutableArrayDictionary.cs" />
         <Compile Include="..\..\vostok.commons.collections\Vostok.Commons.Collections\UnboundedObjectPool.cs" Link="Commons\UnboundedObjectPool.cs" />

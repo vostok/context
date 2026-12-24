@@ -1,0 +1,1 @@
+static Vostok.Context.IContextPropertiesExtensions.SetMany(this Vostok.Context.IContextProperties properties, System.ReadOnlySpan<(string Name, object Value)> values, bool allowOverwrite = true) -> bool
