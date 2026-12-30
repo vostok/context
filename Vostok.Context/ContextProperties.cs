@@ -35,6 +35,23 @@ namespace Vostok.Context
             return true;
         }
 
+#if NET6_0_OR_GREATER
+        internal bool SetMany(ReadOnlySpan<(string Name, object Value)> values, bool allowOverwrite)
+        {
+            var propertiesBefore = Properties;
+            var propertiesAfter = propertiesBefore;
+
+            foreach (var (name, value) in values)
+                propertiesAfter = propertiesAfter.Set(name, value, allowOverwrite);
+
+            if (ReferenceEquals(propertiesBefore, propertiesAfter))
+                return false;
+
+            Properties = propertiesAfter;
+            return true;
+        }
+#endif
+
         public void Remove(string name)
         {
             if (name == null)
